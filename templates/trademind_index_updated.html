@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeMind AI Pro</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#080f19; --sidebar:#0c1522; --panel:#101b2a; --panel2:#162438;
+  --text:#edf5ff; --muted:#8b9bb0; --border:rgba(255,255,255,.09);
+  --green:#35d6a0; --user:#174c47; --hover:#152638;
+}
+body.light {
+  color-scheme: light;
+  --bg:#f3f6fb; --sidebar:#ffffff; --panel:#ffffff; --panel2:#f0f4f9;
+  --text:#172337; --muted:#63738a; --border:rgba(20,40,70,.13);
+  --green:#078b68; --user:#d9f4eb; --hover:#e8f5f1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;transition:background .2s,color .2s}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:255px;background:var(--sidebar);border-right:1px solid var(--border);padding:25px 17px;display:flex;flex-direction:column;flex-shrink:0;transition:background .2s}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:38px}
+.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#35d6a0,#168b75);display:grid;place-items:center;color:#061b16;font-size:23px;font-weight:900}
+.brand h2{font-size:19px;margin:0}.brand small{color:var(--muted);font-size:11px}
+.new-btn{width:100%;background:rgba(53,214,160,.1);border:1px solid rgba(53,214,160,.3);color:var(--green);padding:13px;border-radius:11px;font-weight:700;text-align:left}
+.side-label{color:var(--muted);font-size:10px;letter-spacing:2px;margin:32px 8px 12px}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;color:var(--muted);padding:12px;border-radius:9px;font-size:13px;margin:3px 0;border:0;background:transparent;text-align:left;transition:.15s}
+.nav-item:hover,.nav-item.active{background:var(--hover);color:var(--green)}
+.sidebar-bottom{margin-top:auto}
+.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;padding:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:#35d6a0;box-shadow:0 0 10px #35d6a0}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{min-height:75px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 35px;gap:12px}
+.topbar h3{font-size:14px;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:15px}
+.top-status{font-size:12px;color:var(--green)}
+.theme-btn{width:39px;height:39px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font-size:18px}
+.content{width:min(950px,100%);margin:auto;padding:35px 30px;flex:1;display:flex;flex-direction:column}
+.welcome{text-align:center;padding:24px 10px 28px}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.welcome h1{font-size:clamp(29px,4vw,43px);margin:17px 0 12px;letter-spacing:-1.5px}
+.gradient{background:linear-gradient(90deg,var(--text),#35d6a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p{color:var(--muted);font-size:14px;line-height:1.7}
+.section-title{font-size:12px;color:var(--muted);margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:27px}
+.topic{background:var(--panel);border:1px solid var(--border);padding:17px 14px;border-radius:13px;transition:.2s;text-align:left;color:var(--text);min-width:0}
+.topic:hover{border-color:var(--green);transform:translateY(-3px);background:var(--hover)}
+.topic .symbol{font-size:23px;margin-bottom:12px}.topic strong{font-size:13px;display:block;margin-bottom:6px}.topic small{font-size:11px;color:var(--muted);line-height:1.5}
+#chat{display:flex;flex-direction:column;gap:13px;flex:1;min-height:170px;max-height:46vh;overflow-y:auto;padding:8px 3px 18px;scroll-behavior:smooth}
+.message{display:flex;gap:11px;max-width:88%;align-items:flex-start}.message.user{align-self:flex-end;flex-direction:row-reverse}
+.avatar{width:32px;height:32px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:bold;background:#183c35;color:#35d6a0}
+.user .avatar{background:#263c58;color:#b9d7ff}
+.bubble{background:var(--panel2);padding:13px 16px;border-radius:4px 14px 14px 14px;line-height:1.65;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);border:1px solid var(--border)}
+.user .bubble{background:var(--user);border-radius:14px 4px 14px 14px}
+.typing{color:var(--green);font-size:12px;padding:5px 0}
+.composer{background:var(--panel);border:1px solid rgba(53,214,160,.3);padding:12px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.12)}
+.input-row{display:flex;gap:10px;align-items:flex-end}
+textarea{flex:1;resize:none;min-height:48px;max-height:140px;background:transparent;border:0;outline:none;color:var(--text);padding:13px;font-size:14px}
+textarea::placeholder{color:var(--muted)}
+.send{width:48px;height:46px;border:0;border-radius:11px;background:var(--green);color:#06251b;font-size:19px;font-weight:bold}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.composer-footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;padding:7px 8px 0}
+.note{text-align:center;color:var(--muted);font-size:10px;line-height:1.7;margin-top:16px}
+@media(max-width:750px){.app{display:block}.sidebar{width:100%;padding:14px;display:block;border-right:0;border-bottom:1px solid var(--border)}.brand{margin-bottom:14px}.side-label{margin:17px 8px 8px}.sidebar-bottom{margin-top:12px}.status{padding:8px}.topbar{padding:0 17px;min-height:60px}.content{padding:20px 15px}.cards{grid-template-columns:repeat(2,1fr)}.welcome{padding:20px 5px}#chat{max-height:43vh}.message{max-width:96%}}
+@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.composer-footer span:last-child{display:none}.topbar h3{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">T</div><div><h2>TradeMind AI</h2><small>INTELLIGENT TRADING ASSISTANT</small></div></div>
+    <button class="new-btn" id="newChat">＋ &nbsp; New conversation</button>
+
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-prompt="Act as my trading learning assistant. Give me a short overview of what you can teach me.">◈ &nbsp; AI Assistant</button>
+    <button class="nav-item" data-prompt="Create a beginner-friendly market learning lesson. Keep it concise and use one simple example.">⌁ &nbsp; Market Learning</button>
+    <button class="nav-item" data-prompt="Teach me technical analysis basics, including trend, support, resistance and indicators. Keep it concise.">▥ &nbsp; Technical Analysis</button>
+
+    <div class="side-label">POPULAR TOPICS</div>
+    <button class="nav-item" data-prompt="Explain the stock market in simple words in 3 to 5 bullet points.">↗ &nbsp; Stock Market</button>
+    <button class="nav-item" data-prompt="Explain cryptocurrency and blockchain in simple words in 3 to 5 bullet points.">◉ &nbsp; Cryptocurrency</button>
+    <button class="nav-item" data-prompt="Explain basic trading strategies for beginners. Keep it short and mention the risks.">⌁ &nbsp; Trading Strategies</button>
+
+    <div class="sidebar-bottom">
+      <div class="status"><span class="dot"></span> AI assistant interface ready</div>
+      <button class="nav-item" data-prompt="Give me a short trading education tip for today.">⚙ &nbsp; Trading education</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h3 id="pageTitle">◈ &nbsp; AI Workspace / Assistant</h3>
+      <div class="top-actions"><div class="top-status">● &nbsp; TradeMind AI</div><button class="theme-btn" id="themeToggle" aria-label="Switch theme" title="Switch theme">☀️</button></div>
+    </div>
+
+    <section class="content">
+      <div class="welcome" id="welcome">
+        <div class="eyebrow">✦ YOUR INTELLIGENT TRADING COMPANION</div>
+        <h1>Think smarter.<br><span class="gradient">Trade wiser.</span></h1>
+        <p>Explore financial markets, understand technical indicators<br>and build your trading knowledge with AI.</p>
+      </div>
+      <div class="section-title" id="topicTitle">EXPLORE WHAT YOU CAN LEARN</div>
+      <div class="cards" id="topics">
+        <button class="topic" data-prompt="Explain the stock market for a beginner in 3 to 5 bullet points."><div class="symbol">📈</div><strong>Stock Market</strong><small>Understand NSE, stocks and investing basics</small></button>
+        <button class="topic" data-prompt="Explain RSI indicator with one simple example. Keep it short."><div class="symbol">📊</div><strong>RSI Analysis</strong><small>Learn overbought and oversold signals</small></button>
+        <button class="topic" data-prompt="Explain MACD indicator and how traders use it. Keep it short."><div class="symbol">📉</div><strong>MACD Signals</strong><small>Understand momentum and crossovers</small></button>
+        <button class="topic" data-prompt="Explain cryptocurrency trading and its risks in simple words. Keep it short."><div class="symbol">₿</div><strong>Crypto</strong><small>Explore digital assets and blockchain</small></button>
+      </div>
+      <div id="chat" aria-live="polite"></div>
+      <div class="composer">
+        <div class="input-row"><textarea id="question" rows="1" placeholder="Ask TradeMind AI anything about trading..."></textarea><button class="send" id="send" title="Send message">➤</button></div>
+        <div class="composer-footer"><span>✦ Powered by Gemini AI</span><span>ENTER to send · SHIFT + ENTER for new line</span></div>
+      </div>
+      <div class="note">TradeMind AI provides educational information only, not personalized financial advice. Markets involve risk. Always do your own research.</div>
+    </section>
+  </main>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const question = document.getElementById("question");
+const send = document.getElementById("send");
+const welcome = document.getElementById("welcome");
+const topics = document.getElementById("topics");
+const topicTitle = document.getElementById("topicTitle");
+const pageTitle = document.getElementById("pageTitle");
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+  document.body.classList.toggle("light", theme === "light");
+  themeToggle.textContent = theme === "light" ? "🌙" : "☀️";
+  themeToggle.title = theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+  localStorage.setItem("trademind_theme", theme);
+}
+const savedTheme = localStorage.getItem("trademind_theme") || "dark";
+applyTheme(savedTheme);
+themeToggle.addEventListener("click", () => {
+  applyTheme(document.body.classList.contains("light") ? "dark" : "light");
+});
+
+let history = [];
+try {
+  history = JSON.parse(localStorage.getItem("trademind_history") || "[]");
+  if (!Array.isArray(history)) history = [];
+} catch { history = []; }
+
+function saveHistory() {
+  localStorage.setItem("trademind_history", JSON.stringify(history));
+}
+function addMessage(role, text) {
+  const row = document.createElement("div");
+  row.className = "message " + role;
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = role === "user" ? "YOU" : "T";
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+  row.append(avatar, bubble);
+  chat.appendChild(row);
+  chat.scrollTop = chat.scrollHeight;
+  return row;
+}
+function hideWelcome() {
+  welcome.style.display = "none";
+  topics.style.display = "none";
+  topicTitle.style.display = "none";
+}
+function showConversation() {
+  if (history.length) hideWelcome();
+  history.forEach(item => addMessage(item.role === "user" ? "user" : "bot", item.text));
+}
+
+async function sendMessage(prefill) {
+  if (typeof prefill === "string") question.value = prefill;
+  const message = question.value.trim();
+  if (!message || send.disabled) return;
+
+  const oldHistory = [...history];
+  addMessage("user", message);
+  history.push({role:"user", text:message});
+  saveHistory();
+  question.value = "";
+  question.style.height = "48px";
+  send.disabled = true;
+  send.textContent = "…";
+  hideWelcome();
+
+  const typing = document.createElement("div");
+  typing.className = "typing";
+  typing.textContent = "✦ TradeMind AI is thinking...";
+  chat.appendChild(typing);
+  chat.scrollTop = chat.scrollHeight;
+
+  try {
+    const response = await fetch("/chat", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:message, history:oldHistory})
+    });
+    const raw = await response.text();
+    let data;
+    try { data = JSON.parse(raw); }
+    catch { throw new Error("Server returned an invalid response. Check that Flask is running."); }
+    if (!response.ok) throw new Error(data.error || "Request failed.");
+    if (!data.reply) throw new Error(data.error || "No answer received.");
+    typing.remove();
+    addMessage("bot", data.reply);
+    history.push({role:"model", text:data.reply});
+    saveHistory();
+  } catch (error) {
+    typing.remove();
+    addMessage("bot", "Sorry, something went wrong: " + error.message);
+  } finally {
+    send.disabled = false;
+    send.textContent = "➤";
+    question.focus();
+  }
+}
+
+send.addEventListener("click", () => sendMessage());
+question.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+question.addEventListener("input", () => {
+  question.style.height = "48px";
+  question.style.height = Math.min(question.scrollHeight, 140) + "px";
+});
+
+document.querySelectorAll("[data-prompt]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+    if (button.classList.contains("nav-item")) button.classList.add("active");
+    const label = button.textContent.trim().replace(/^[◈⌁▥↗◉⚙]+\s*/, "");
+    pageTitle.textContent = "◈  AI Workspace / " + label;
+    sendMessage(button.dataset.prompt);
+  });
+});
+document.querySelectorAll(".topic").forEach(button => {
+  button.addEventListener("click", () => sendMessage(button.dataset.prompt));
+});
+document.getElementById("newChat").addEventListener("click", () => {
+  history = [];
+  saveHistory();
+  chat.innerHTML = "";
+  welcome.style.display = "";
+  topics.style.display = "";
+  topicTitle.style.display = "";
+  question.value = "";
+  pageTitle.textContent = "◈  AI Workspace / Assistant";
+  document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+  document.querySelector('.nav-item[data-prompt^="Act as my trading"]')?.classList.add("active");
+  question.focus();
+});
+showConversation();
+</script>
+</body>
+</html>
